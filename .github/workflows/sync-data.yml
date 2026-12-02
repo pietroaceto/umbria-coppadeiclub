@@ -1,0 +1,75 @@
+name: Aggiorna dati e pubblica
+
+# Ogni lunedì alle 13:00 ora italiana scarica i dati da umbriacoppadeiclub.it,
+# aggiorna data/cdc-data.js e ripubblica il sito su Firebase Hosting.
+# GitHub usa l'ora UTC: le due righe coprono ora solare (12:00 UTC) e legale (11:00 UTC);
+# il primo step lascia proseguire solo quella che corrisponde alle 13:00 a Roma.
+on:
+  schedule:
+    - cron: '0 11 * * 1'
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Controlla che a Roma siano le 13
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          offset=$(TZ=Europe/Rome date +%z)   # +0100 in inverno, +0200 in estate
+          if { [ "$offset" = "+0100" ] && [ "${{ github.event.schedule }}" = "0 12 * * 1" ]; } || \
+             { [ "$offset" = "+0200" ] && [ "${{ github.event.schedule }}" = "0 11 * * 1" ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Esecuzione dell'altro orario (offset $offset): salto."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: 22
+
+      - name: Scarica i dati dal sito attuale
+        if: steps.gate.outputs.run == 'true'
+        run: node scripts/sync-data.mjs
+
+      - name: Salva i dati nel repository
+        id: commit
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git add data assets/logos
+          # updatedAt cambia sempre: committa solo se sono cambiati i dati veri
+          if git diff --cached --quiet -I '"updatedAt"'; then
+            echo "Nessun dato nuovo."
+            git reset -q
+            git checkout -- data
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Dati aggiornati da umbriacoppadeiclub.it ($(TZ=Europe/Rome date +%F))"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pubblica su Firebase Hosting
+        if: steps.gate.outputs.run == 'true' && (steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UMBRIA_COPPADEICLUB }}
+          projectId: umbria-coppadeiclub
+          channelId: live

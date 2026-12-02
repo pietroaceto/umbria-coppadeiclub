@@ -314,6 +314,8 @@ body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
 .score .sep { color: var(--on-dark-muted); padding-inline: 2px; }
 .match-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-3); font-size: var(--fs-xs); color: var(--muted); border-top: 1px dashed var(--line); padding-top: var(--s-2); }
 .rest-note { font-size: var(--fs-sm); color: var(--muted); padding: var(--s-2) var(--s-1); }
+.match.is-pending .score { background: transparent; color: var(--muted); font-size: var(--fs-base); }
+.notice ul { display: grid; gap: 2px; margin-top: var(--s-1); font-size: var(--fs-sm); }
 
 .logo-box { flex: none; display: flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; padding: 3px; }
 .logo-box img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
@@ -720,9 +722,9 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
         </div>
         <div class="od-grid hero-stats">
           <div class="od-stat"><span class="stat-num">12ª</span><span class="stat-label">edizione</span></div>
-          <div class="od-stat"><span class="stat-num">12</span><span class="stat-label">gironi ufficiali</span></div>
-          <div class="od-stat"><span class="stat-num">93</span><span class="stat-label">squadre</span></div>
-          <div class="od-stat"><span class="stat-num">40</span><span class="stat-label">circoli</span></div>
+          <div class="od-stat"><span class="stat-num" id="stat-gironi">12</span><span class="stat-label">gironi ufficiali</span></div>
+          <div class="od-stat"><span class="stat-num" id="stat-teams">93</span><span class="stat-label">squadre</span></div>
+          <div class="od-stat"><span class="stat-num" id="stat-clubs">40</span><span class="stat-label">circoli</span></div>
         </div>
       </div>
     </div>
@@ -730,10 +732,10 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
     <div class="next-strip">
       <div class="container">
         <div class="od-field">
-          <span>Prossima giornata · Gold girone A</span>
-          <strong class="od-nowrap">3ª giornata · 7–8 novembre</strong>
+          <span id="next-label">Prossima giornata</span>
+          <strong class="od-nowrap" id="next-value"></strong>
         </div>
-        <button class="btn btn-secondary" type="button" data-goto-girone="G-A" data-tab="calendario">Vedi il calendario</button>
+        <button class="btn btn-secondary" type="button" data-home-gid data-goto-girone="G-A" data-tab="calendario">Vedi il calendario</button>
       </div>
     </div>
 
@@ -742,10 +744,10 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
         <div>
           <div class="section-head">
             <div class="od-stack">
-              <p class="eyebrow">Gold · Girone A · 2ª giornata</p>
+              <p class="eyebrow" id="home-results-label"></p>
               <h2>Ultimi risultati</h2>
             </div>
-            <button class="btn btn-text" type="button" data-goto-girone="G-A" data-tab="risultati">
+            <button class="btn btn-text" type="button" data-home-gid data-goto-girone="G-A" data-tab="risultati">
               <span class="btn-label">Tutti i risultati</span>
               <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
@@ -770,8 +772,8 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
             <span class="badge badge-gold">Serie Gold</span>
           </div>
           <div class="series-facts">
-            <div class="od-stat"><span>5</span><span>gironi</span></div>
-            <div class="od-stat"><span>37</span><span>squadre</span></div>
+            <div class="od-stat"><span data-series-gironi="G">5</span><span>gironi</span></div>
+            <div class="od-stat"><span data-series-count="G">37</span><span>squadre</span></div>
           </div>
           <div class="girone-links" data-series-links="G"></div>
         </div>
@@ -781,8 +783,8 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
             <span class="badge badge-silver">Serie Silver</span>
           </div>
           <div class="series-facts">
-            <div class="od-stat"><span>7</span><span>gironi</span></div>
-            <div class="od-stat"><span>56</span><span>squadre</span></div>
+            <div class="od-stat"><span data-series-gironi="S">7</span><span>gironi</span></div>
+            <div class="od-stat"><span data-series-count="S">56</span><span>squadre</span></div>
           </div>
           <div class="girone-links" data-series-links="S"></div>
         </div>
@@ -829,6 +831,7 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
       <div class="view-head">
         <p class="eyebrow">Stagione 2026/27</p>
         <h1 class="display" id="gare-title" tabindex="-1">Gare e classifiche</h1>
+        <p class="small muted" data-updated></p>
       </div>
       <div class="controls">
         <div class="segmented" role="group" aria-label="Serie">
@@ -851,7 +854,7 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
   <section class="view" data-view="circoli" aria-labelledby="circoli-title" hidden>
     <div class="container">
       <div class="view-head">
-        <p class="eyebrow">40 circoli in Umbria e dintorni</p>
+        <p class="eyebrow" data-clubs-count>40 circoli in Umbria e dintorni</p>
         <h1 class="display" id="circoli-title" tabindex="-1">Circoli</h1>
         <p class="lead">Cerca un circolo per nome, città o squadra. Tocca una squadra per vedere il suo girone.</p>
       </div>
@@ -1001,6 +1004,9 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
       </div>
       <h2 style="font-size:var(--fs-xl);margin-bottom:var(--s-4)">Moduli da scaricare</h2>
       <div class="docs-grid" id="docs-grid"></div>
+
+      <h2 style="font-size:var(--fs-xl);margin:var(--s-10) 0 var(--s-4)">Giustizia sportiva · Provvedimenti</h2>
+      <div class="docs-grid" id="provv-list"></div>
 
       <div class="section">
         <div class="contact-layout">
@@ -1235,96 +1241,83 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
 
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script src="data/cdc-data.js"></script>
 <script>
 (() => {
   'use strict';
 
   /* ---------------- Dati ---------------- */
-  // [nome circolo, città, indirizzo, logo, [[squadra, serie G/S, girone]]]
-  const CLUBS_RAW = [
-    ['3G', 'Perugia', 'Via Guido Rossa 32', '3g', [['3G Azzurro','G','D'],['3G Amaranto','S','E'],['3G Verde','S','F']]],
-    ['Assisi Bastia Padel', 'Bastia Umbra (PG)', 'Via Francesco Giontella', 'assisi-bastia-padel', [['Assisi Bastia Green','G','C'],['Assisi Bastia Diamond','G','D'],['Assisi Bastia Platinum','G','E'],['Assisi Bastia Blu','S','E'],['Assisi Bastia Black','S','F']]],
-    ['Bandeja Padel Club', 'Magione (PG)', 'Via Santa Giuliana 82', 'bandeja-padel-club', [['Bandeja Padel Club','G','E']]],
-    ['Circolo Padel Spoleto', 'Spoleto', 'Viale dei Cappuccini 1', 'circolo-padel-spoleto', [['Circolo Padel Spoleto','S','B']]],
-    ['City Padel', 'Foligno (PG)', 'Via Monte Silio 7', 'city-padel', [['City Padel Green','S','B'],['City Padel Blue','S','C']]],
-    ['Collescipoli Sporting Club', 'Terni', 'Strada di Collescipoli 117/M', 'collescipoli-sporting-club', [['Collescipoli Sporting Club','G','A']]],
-    ['Cortona Padel 2.0', 'Terontola (AR)', 'Viale Primo Maggio 53', 'cortona-padel-2-0', [['Cortona Padel 2.0','S','E']]],
-    ['Evergreen Perugia Padel', 'Perugia', 'Via Pontani 4 (c/o Gryphus Sporting Club)', 'evergreen-perugia-padel', [['Evergreen Perugia Padel','S','F']]],
-    ['Family Padel Club', 'Città di Castello (PG)', 'Località Garavelle', 'family-padel-club', [['Family Padel Black','G','C'],['Family Padel White','G','D'],['Family Padel Borgo','S','G']]],
-    ['Flea Padel Arena', 'Gualdo Tadino (PG)', 'Via Fratelli Cairoli', 'flea-padel-arena', [['Flea Padel Verde','G','E'],['Flea Padel Rossa','S','G']]],
-    ['Grata Loca', 'Marsciano (PG)', 'Località Cerro', 'grata-loca', [['Grata Loca Blu','G','E'],['Grata Loca Verde','S','D']]],
-    ['Green Padel', 'Perugia', 'Via Bonaventura Tecchi 50', 'padel-green-village', [['Parallelo 43','G','E'],['Todis San Marco','S','D'],['Iting','S','E'],['Benessere Capelli','S','F'],['Unipol Fanini Gubbiotti Ridolfi','S','G']]],
-    ['Gualdo Padel La Bandeja', 'Gualdo Tadino (PG)', 'Via Flaminia km 191', 'gualdo-padel-la-bandeja', [['Gualdo La Bandeja Giallo','G','C'],['Gualdo La Bandeja Nero','S','D']]],
-    ['Hangar Padel Orvieto', 'Orvieto', 'Strada Fontanelle di Bardano', 'hangar-padel-orvieto', [['Hangar Padel Orvieto','G','A']]],
-    ['Happy Village', 'Terni', 'Strada di Maratta Bassa 93', 'happy-village', [['Happy Village Retro','S','A'],['Padel Neo','S','A'],['Happy Village Blu','S','B']]],
-    ['Inside Padel', 'Spoleto', 'Via dei Tessili 17', 'inside-padel', [['Inside Padel White','G','B'],['Inside Padel Black','S','A'],['Inside Padel Oro','S','C']]],
-    ['King Padel', 'Trevi (PG)', 'Via Faustana', 'king-padel', [['King Padel','S','A']]],
-    ['La Romita', 'Terni', 'Strada della Romita 11', 'la-romita', [['La Romita Arancio','G','A'],['La Romita Azzurra','S','C']]],
-    ['Magione Padel Club', 'Magione (PG)', 'Via Consolini', 'magione-padel-club', [['Magione Padel Verde','S','E'],['Magione Padel Blu','S','G']]],
-    ['Mapepa', 'Spello (PG)', 'Via Navello 26', 'mapepa', [['Mapepa Green','G','B'],['Mapepa Blu','G','D'],['Mapepa White','S','G']]],
-    ['Mariquita', 'Deruta (PG)', 'Via Tiberina 131', 'chiquita-mariquita', [['Chiquita Mariquita','G','C'],['Mariquita Port Tres','S','D'],['Volee Mariquita','S','F']]],
-    ['Massa Martana Padel', 'Massa Martana (PG)', 'Via Lanari', 'massa-martana-padel', [['H2O Tecnoimpianti','G','B'],['Egizi Arredamenti','S','A']]],
-    ['MSP Happy Village', 'Terni', 'Strada di Maratta Bassa 93', 'happy-village', [['MSP Red Happy Village','G','A'],['MSP Black Happy Village','S','C']]],
-    ['Olympus', 'Perugia', 'Strada Santa Lucia 12A', 'olympus', [['Fratelli Palomba','G','D'],['Fitness Discount','S','E'],['Non Solo Pellet','S','F'],['Emporio Carta','S','G']]],
-    ['Padel Arena Fastweb', 'Torgiano (PG)', 'Via Ferriera', 'padel-arena-fastweb', [['Padel Arena Black','G','C'],['Padel Arena White','S','G']]],
-    ['Padel Factory', 'Gubbio', 'Via Velino 17', 'padel-factory', [['Padel Factory Gold','G','D'],['Padel Factory Silver','S','F']]],
-    ['Padel Gubbiano Cascia', 'Cascia (PG)', 'Viale Cavour (c/o Magrelli Active)', 'padel-gubbiano-cascia', [['Gubbiano Cascia Nero','G','B'],['Gubbiano Cascia Blu','S','A'],['Gubbiano Cascia Bianca','S','C']]],
-    ['Padel One', 'Perugia', 'Strada delle Fratte 3A', 'padel-one', [['Padel One Verde','G','C'],['Padel One Blu','S','D']]],
-    ['Palapadel', 'Terni', 'Via Maestri del Lavoro 4', 'palapadel', [['Pala Padel Star','G','A'],['Palapadel Wall','S','A'],['Palapadel Smash','S','B'],['Palapadel Drops','S','C']]],
-    ['Panoramic Padel Terni', 'Terni', 'Via del Gioglio 31', 'panoramic-padel-terni', [['Panoramic Padel Terni','S','B']]],
-    ['Podium', 'Spoleto', 'Via Pasquale Laureti', 'podium', [['Podium Gold','G','B']]],
-    ['Pro Padel', 'Perugia', 'Via A. Volta 88', 'pro-padel', [['Pro Padel Black','G','C'],['Pro Padel Orange','G','E'],['Pro Padel Yellow','S','E'],['Propadel White','S','D']]],
-    ['Sparta Padel', 'Acquasparta (TR)', 'Strada di Nocicchia', 'sparta-padel', [['Sparta Padel Verde','G','B'],['Sparta Padel Rossa','S','B']]],
-    ['Sunset Sport Center', 'Castiglione del Lago (PG)', 'Viale Trappes 23', 'sunset-sport-center', [['Sunset Sport Center','S','D']]],
-    ['Ternana Padel', 'Terni', 'Via del Centenario 23', 'ternana-padel', [['Ternana Padel Blu','G','A'],['Ternana Padel Green','S','A'],['Ternana Padel Red','S','B'],['Ternana Padel White','S','C'],['Ternana Padel Black','S','C']]],
-    ['Thunder', 'Perugia', 'Via Fratelli Cairoli 7', 'thunder', [['Thunder Love 2026','G','D'],['Smash And Spritz','S','D'],['Thunder Boss','S','G']]],
-    ['Tiferno Padel', 'Città di Castello (PG)', "Via Sant'Ansano", 'tiferno-padel-nsc', [['TPA Monsters','G','E'],['Tiferno Padel Nsc','S','E']]],
-    ['Todi Padel Center', 'Todi', 'Voc. Palombaro 30E', 'todi-padel-center', [['Todi Padel Center Black','G','A'],['Todi Padel Center White','S','B']]],
-    ['Ventinella', 'Magione (PG)', 'Viale Magione 17A', 'ventinella', [['Ventinella White','G','D'],['Ventinella Blu','S','F']]],
-    ['Vertex', 'Foligno (PG)', 'Via Ezio Bartolomei 62/64', 'vertex', [['Vertex Horizon','G','B'],['Vertex Fusion','G','C']]]
-  ];
+  // I dati arrivano da data/cdc-data.js, generato da scripts/sync-data.mjs
+  // a partire dal sito attuale (umbriacoppadeiclub.it). Aggiornamento automatico: ogni lunedì alle 13.
+  const D = window.CDC_DATA || { clubs: [], gironi: {}, penalties: [], press: [], provvedimenti: [], video: null };
 
-  const SERIES = { G: { name: 'Gold', gironi: ['A','B','C','D','E'] }, S: { name: 'Silver', gironi: ['A','B','C','D','E','F','G'] } };
+  const SERIES = { G: { name: 'Gold', gironi: [] }, S: { name: 'Silver', gironi: [] } };
+  Object.keys(D.gironi).sort().forEach(gid => { const [s, g] = gid.split('-'); if (SERIES[s]) SERIES[s].gironi.push(g); });
 
-  const clubs = CLUBS_RAW.map(([name, city, address, logo, teams], i) => ({
-    id: 'c' + i, name, city, address, logo: 'assets/logos/' + logo + '.png',
-    teams: teams.map(([tName, serie, girone]) => ({ name: tName, serie, girone, gid: serie + '-' + girone }))
+  const clubs = D.clubs.map((c, i) => ({
+    id: 'c' + i, name: c.name, city: c.city, address: c.address, logo: c.logo || 'assets/logos/girone-gold.png',
+    teams: c.teams.map(t => ({ name: t.name, serie: t.serie, girone: t.girone, gid: t.serie + '-' + t.girone, venue: t.venue || null, photo: t.photo || null, sheet: t.sheet || null }))
   }));
   const teams = [];
   clubs.forEach(c => c.teams.forEach(t => { t.club = c; t.id = slug(t.name); teams.push(t); }));
   const teamById = new Map(teams.map(t => [t.id, t]));
   const teamByName = new Map(teams.map(t => [t.name, t]));
 
-  // Gold girone A: dati pubblicati (classifica ufficiale; 1ª giornata ricostruita dalla classifica)
-  const GOLD_A = {
-    rounds: [
-      { n: 1, dates: '10–11 ottobre', status: 'played', noVenue: true, matches: [
-        { h: 'La Romita Arancio', a: 'Todi Padel Center Black', hs: 4, as: 0, meta: 'Orario non disponibile' },
-        { h: 'MSP Red Happy Village', a: 'Pala Padel Star', hs: 3, as: 1, meta: 'Orario non disponibile' },
-        { h: 'Ternana Padel Blu', a: 'Hangar Padel Orvieto', hs: 2, as: 2, meta: 'Orario non disponibile' }
-      ], rest: 'Collescipoli Sporting Club' },
-      { n: 2, dates: '24–25 ottobre', status: 'played', matches: [
-        { h: 'Ternana Padel Blu', a: 'Collescipoli Sporting Club', hs: 4, as: 0, meta: 'Sabato 24 ottobre · 14:30' },
-        { h: 'Pala Padel Star', a: 'Hangar Padel Orvieto', hs: 1, as: 3, meta: 'Sabato 24 ottobre · 15:00' },
-        { h: 'Todi Padel Center Black', a: 'MSP Red Happy Village', hs: 1, as: 3, meta: 'Domenica 25 ottobre · 09:30' }
-      ], rest: 'La Romita Arancio' },
-      { n: 3, dates: '7–8 novembre', status: 'next' },
-      { n: 4, dates: '14–15 novembre', status: 'upcoming' },
-      { n: 5, dates: '28–29 novembre', status: 'upcoming' },
-      { n: 6, dates: '12–13 dicembre', status: 'upcoming' },
-      { n: 7, dates: '19–20 dicembre', status: 'upcoming' }
-    ],
-    standings: [
-      ['MSP Red Happy Village', 2, 2, 0, 0, '6:2', 4],
-      ['Ternana Padel Blu', 2, 1, 1, 0, '6:2', 4],
-      ['La Romita Arancio', 1, 1, 0, 0, '4:0', 3],
-      ['Hangar Padel Orvieto', 2, 1, 1, 0, '5:3', 3],
-      ['Collescipoli Sporting Club', 1, 0, 0, 1, '0:4', 0],
-      ['Pala Padel Star', 2, 0, 0, 2, '2:6', 0],
-      ['Todi Padel Center Black', 2, 0, 0, 2, '1:7', 0]
-    ]
-  };
-  const GIRONE_DATA = { 'G-A': GOLD_A };
+  /* Date in italiano */
+  const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  const GIORNI = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+  const pd = iso => { const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmtDay = iso => { const d = pd(iso); return d.getDate() + ' ' + MESI[d.getMonth()]; };
+  const fmtDayLong = iso => { const d = pd(iso); return GIORNI[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()]; };
+  const fmtDate = iso => fmtDay(iso) + ' ' + pd(iso).getFullYear();
+  function rangeLabel(dates) {
+    const ds = dates.filter(Boolean).sort();
+    if (!ds.length) return '';
+    const a = pd(ds[0]), b = pd(ds[ds.length - 1]);
+    if (+a === +b) return fmtDay(ds[0]);
+    if (a.getMonth() === b.getMonth()) return a.getDate() + '–' + b.getDate() + ' ' + MESI[b.getMonth()];
+    return fmtDay(ds[0]) + ' – ' + fmtDay(ds[ds.length - 1]);
+  }
+
+  /* Punteggio come sul sito ufficiale: 4-0 → 3 pt, 3-1 → 2 pt, 2-2 → 1 pt a testa */
+  function matchPoints(my, their) {
+    if (my > their) return their === 0 ? 3 : 2;
+    if (my === their) return 1;
+    return 0;
+  }
+
+  const GIRONE_DATA = {};
+  Object.entries(D.gironi).forEach(([gid, g]) => {
+    const rounds = g.rounds.map(r => {
+      const matches = r.matches.map(m => ({
+        ...m,
+        meta: m.played ? fmtDayLong(m.date) + (m.time ? ' · ' + m.time : '')
+          : m.postponed ? 'Rinviata' + (m.recovery ? ' · recupero ' + fmtDayLong(m.recovery).toLowerCase() : '')
+          : fmtDayLong(m.date) + (m.time ? ' · ' + m.time : '')
+      }));
+      return { n: r.n, dates: rangeLabel(r.matches.map(m => m.date)), rest: r.bye, matches, status: matches.some(m => m.played) ? 'played' : 'upcoming' };
+    });
+    const nextRound = rounds.find(r => r.status !== 'played');
+    if (nextRound) nextRound.status = 'next';
+
+    const pen = D.penalties.filter(p => p.gid === gid);
+    const rows = {};
+    g.teams.forEach(t => { rows[t] = { team: t, g: 0, v: 0, n: 0, p: 0, sf: 0, sa: 0, pts: 0, pen: 0 }; });
+    pen.forEach(p => { if (rows[p.team]) rows[p.team].pen += p.points; });
+    rounds.forEach(r => r.matches.forEach(m => {
+      if (!m.played || !rows[m.h] || !rows[m.a]) return;
+      const h = rows[m.h], a = rows[m.a];
+      h.g++; a.g++; h.sf += m.hs; h.sa += m.as; a.sf += m.as; a.sa += m.hs;
+      h.pts += matchPoints(m.hs, m.as); a.pts += matchPoints(m.as, m.hs);
+      if (m.hs === m.as) { h.n++; a.n++; } else if (m.hs > m.as) { h.v++; a.p++; } else { a.v++; h.p++; }
+    }));
+    const standings = Object.values(rows)
+      .map(r => ({ ...r, pts: r.pts + r.pen }))
+      .sort((x, y) => y.pts - x.pts || (y.sf - y.sa) - (x.sf - x.sa) || x.team.localeCompare(y.team, 'it'))
+      .map(r => [r.team, r.g, r.v, r.n, r.p, r.sf + ':' + r.sa, r.pts, r.pen]);
+    const lastPlayed = rounds.filter(r => r.status === 'played').pop() || null;
+    GIRONE_DATA[gid] = { rounds, standings, penalties: pen, lastPlayed, nextRound: nextRound || null };
+  });
 
   const RULES = [
     ['1', 'Ammissione', "Possono iscriversi le squadre affiliate a MSP Italia con un campo disponibile e giocatori tesserati. Servono certificato medico, modulo di iscrizione e bonifico; la quota va da 170 € a 600 € in base al numero di squadre iscritte dal club."],
@@ -1355,11 +1348,6 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
     ['Formazione squadra · Ospite', 'Foglio di schieramento del capitano ospite', 'formazione-squadra-ospite.pdf']
   ];
 
-  const PRESS = [
-    { src: 'assets/logos/ternitoday.png', w: 300, h: 47, alt: 'TerniToday', date: '27 ottobre 2026', title: 'Coppa dei Club Umbria: i risultati della seconda giornata', url: 'https://www.ternitoday.it/sport/altro/padel-coppa-club-umbria-risultati-seconda-giornata-campionato-24-25-ottobre-2026.html' },
-    { src: 'assets/logos/ternitoday.png', w: 300, h: 47, alt: 'TerniToday', date: '13 ottobre 2026', title: 'Coppa dei Club Umbria: com’è andata la prima giornata', url: 'https://www.ternitoday.it/sport/altro/padel-coppa-club-umbria-prima-giornata-edizione2026.html' }
-  ];
-  const VIDEO = { title: 'Noi Sport stag. 26/27 – 21 ottobre 2026', url: 'https://www.youtube.com/watch?v=7Z5xFLYZ53M', thumb: 'assets/media/video-noisport.jpg' };
 
   /* ---------------- Utility ---------------- */
   function slug(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
@@ -1502,20 +1490,62 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
   /* ---------------- Home ---------------- */
   function matchHTML(m) {
     const h = teamByName.get(m.h), a = teamByName.get(m.a);
-    const hw = m.hs > m.as, aw = m.as > m.hs;
+    if (!h || !a) return '';
     const favH = state.fav === h.id, favA = state.fav === a.id;
+    const tag = on => on ? '<span class="fav-tag">La tua squadra</span>' : '';
+    if (!m.played) {
+      const note = m.postponed ? '<span class="badge badge-upcoming">Rinviata</span>' : '<span>Risultato non ancora inserito</span>';
+      return `<article class="match is-pending" aria-label="${esc(h.name)} contro ${esc(a.name)}. ${esc(m.meta)}">
+      <div class="match-team home"><span class="name">${teamLink(h)}${tag(favH)}</span>${logoBox(h, 36)}</div>
+      <div class="score" aria-hidden="true"><span class="sep">vs</span></div>
+      <div class="match-team">${logoBox(a, 36)}<span class="name">${teamLink(a)}${tag(favA)}</span></div>
+      <p class="match-meta"><span class="od-nowrap">${esc(m.meta)}</span>${note}</p>
+    </article>`;
+    }
+    const hw = m.hs > m.as, aw = m.as > m.hs;
     const res = hw ? `Vince ${h.name}` : aw ? `Vince ${a.name}` : 'Pareggio';
     return `<article class="match" aria-label="${esc(h.name)} ${m.hs} – ${m.as} ${esc(a.name)}. ${esc(res)}">
-      <div class="match-team home ${hw ? 'is-winner' : ''}"><span class="name">${teamLink(h)}${favH ? '<span class="fav-tag">La tua squadra</span>' : ''}</span>${logoBox(h, 36)}</div>
+      <div class="match-team home ${hw ? 'is-winner' : ''}"><span class="name">${teamLink(h)}${tag(favH)}</span>${logoBox(h, 36)}</div>
       <div class="score" aria-hidden="true"><span>${m.hs}</span><span class="sep">–</span><span>${m.as}</span></div>
-      <div class="match-team ${aw ? 'is-winner' : ''}">${logoBox(a, 36)}<span class="name">${teamLink(a)}${favA ? '<span class="fav-tag">La tua squadra</span>' : ''}</span></div>
+      <div class="match-team ${aw ? 'is-winner' : ''}">${logoBox(a, 36)}<span class="name">${teamLink(a)}${tag(favA)}</span></div>
       <p class="match-meta"><span class="od-nowrap">${esc(m.meta)}</span><span>${hw || aw ? 'Vittoria in grassetto' : 'Pareggio · 1 punto a testa'}</span></p>
     </article>`;
   }
 
+  // Prossimo impegno di una squadra: { round, match } oppure { round, bye: true }
+  function nextFor(team) {
+    const data = GIRONE_DATA[team.gid];
+    if (!data) return null;
+    for (const r of data.rounds) {
+      const m = r.matches.find(x => !x.played && (x.h === team.name || x.a === team.name));
+      if (m) return { round: r, match: m };
+      if (r.rest === team.name && r.status !== 'played') return { round: r, bye: true };
+    }
+    return null;
+  }
+
   function renderHome() {
-    const r2 = GOLD_A.rounds[1];
-    $('#home-results').innerHTML = r2.matches.map(matchHTML).join('') + `<p class="rest-note">Riposa: ${esc(r2.rest)}</p>`;
+    const favTeam = state.fav ? teamById.get(state.fav) : null;
+    const homeGid = favTeam && GIRONE_DATA[favTeam.gid] ? favTeam.gid : (GIRONE_DATA['G-A'] ? 'G-A' : Object.keys(GIRONE_DATA)[0]);
+    const hd = homeGid ? GIRONE_DATA[homeGid] : null;
+    const last = hd && hd.lastPlayed;
+    $('#home-results-label').textContent = homeGid ? gidLabel(homeGid) + (last ? ` · ${last.n}ª giornata` : '') : '';
+    $$('[data-home-gid]').forEach(b => { b.dataset.gotoGirone = homeGid; });
+    $('#home-results').innerHTML = last
+      ? last.matches.map(matchHTML).join('') + (last.rest ? `<p class="rest-note">Riposa: ${esc(last.rest)}</p>` : '')
+      : '<p class="muted">Nessun risultato ancora pubblicato.</p>';
+
+    const nr = hd && hd.nextRound;
+    $('#next-label').textContent = homeGid ? 'Prossima giornata · ' + gidLabel(homeGid) : 'Prossima giornata';
+    $('#next-value').textContent = nr ? `${nr.n}ª giornata · ${nr.dates}` : 'Prima fase conclusa';
+
+    // numeri della stagione
+    $('#stat-gironi').textContent = SERIES.G.gironi.length + SERIES.S.gironi.length;
+    $('#stat-teams').textContent = teams.length;
+    $('#stat-clubs').textContent = clubs.length;
+    $$('[data-series-count]').forEach(el => { el.textContent = teams.filter(t => t.serie === el.dataset.seriesCount).length; });
+    $$('[data-series-gironi]').forEach(el => { el.textContent = SERIES[el.dataset.seriesGironi].gironi.length; });
+    $$('[data-clubs-count]').forEach(el => { el.textContent = clubs.length + ' circoli in Umbria e dintorni'; });
 
     $$('[data-series-links]').forEach(box => {
       const s = box.dataset.seriesLinks;
@@ -1523,7 +1553,7 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
     });
 
     const mt = $('#myteam');
-    const team = state.fav ? teamById.get(state.fav) : null;
+    const team = favTeam;
     if (!team) {
       mt.innerHTML = `<p class="eyebrow">Personalizza</p>
         <h2 id="myteam-title">Segui la tua squadra</h2>
@@ -1535,12 +1565,19 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
       if (data) {
         const idx = data.standings.findIndex(r => r[0] === team.name);
         const row = data.standings[idx];
+        const nx = nextFor(team);
+        let nextTxt = 'prima fase conclusa';
+        if (nx && nx.bye) nextTxt = `${nx.round.n}ª giornata, turno di riposo (${nx.round.dates})`;
+        else if (nx) {
+          const home = nx.match.h === team.name;
+          nextTxt = `${nx.round.n}ª giornata, ${home ? 'in casa con' : 'in trasferta da'} ${home ? nx.match.a : nx.match.h} · ${nx.match.meta}`;
+        }
         statsHTML = `<div class="od-grid myteam-stats">
           <div class="od-stat"><span>${idx + 1}°</span><span>in classifica</span></div>
           <div class="od-stat"><span>${row[6]}</span><span>punti</span></div>
           <div class="od-stat"><span>${row[1]}</span><span>giocate</span></div>
         </div>
-        <p>Prossima: 3ª giornata, 7–8 novembre</p>`;
+        <p>Prossima: ${esc(nextTxt)}</p>`;
       } else {
         statsHTML = `<p>Classifica e risultati del ${esc(gidLabel(team.gid))} saranno visibili qui appena pubblicati.</p>`;
       }
@@ -1560,23 +1597,40 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
     }
   }
 
+  const OUTLET_LOGO = {
+    TerniToday: { src: 'assets/logos/ternitoday.png', w: 300, h: 47 },
+    PerugiaToday: { src: 'assets/logos/perugiatoday.png', w: 320, h: 42 }
+  };
   function renderNews() {
-    const press = PRESS.map(p => `<a class="card news-card" href="${esc(p.url)}" target="_blank" rel="noopener">
-        <img class="src-logo" src="${esc(p.src)}" width="${p.w}" height="${p.h}" style="width:auto" alt="${esc(p.alt)}">
-        <p class="small muted">${esc(p.date)}</p>
+    const pressCard = p => {
+      const lg = OUTLET_LOGO[p.outlet];
+      const src = lg ? `<img class="src-logo" src="${esc(lg.src)}" width="${lg.w}" height="${lg.h}" style="width:auto" alt="${esc(p.outlet)}">` : `<p class="eyebrow">${esc(p.outlet)}</p>`;
+      return `<a class="card news-card" href="${esc(p.url)}" target="_blank" rel="noopener">
+        ${src}
+        ${p.date ? `<p class="small muted">${esc(fmtDate(p.date))}</p>` : ''}
         <h3>${esc(p.title)}</h3>
         <span class="more">Leggi l'articolo ${ICON.ext}</span>
-      </a>`);
-    const video = `<a class="card news-card video-card" href="${esc(VIDEO.url)}" target="_blank" rel="noopener">
-        <span class="video-thumb"><img src="${esc(VIDEO.thumb)}" width="320" height="180" alt="Anteprima del video Noi Sport del 21 ottobre 2026" loading="lazy"><span class="play">${ICON.play}</span></span>
-        <span class="video-body"><span class="small muted" style="display:block">Video · Noi Sport</span><h3>${esc(VIDEO.title)}</h3><span class="more">Guarda su YouTube ${ICON.ext}</span></span>
       </a>`;
+    };
+    const V = D.video;
+    const video = V ? `<a class="card news-card video-card" href="${esc(V.url)}" target="_blank" rel="noopener">
+        <span class="video-thumb"><img src="${esc(V.thumb)}" width="320" height="180" alt="Anteprima del video: ${esc(V.title)}" loading="lazy"><span class="play">${ICON.play}</span></span>
+        <span class="video-body"><span class="small muted" style="display:block">Video · Noi Sport${V.date ? ' · ' + esc(fmtDate(V.date)) : ''}</span><h3>${esc(V.title)}</h3><span class="more">Guarda su YouTube ${ICON.ext}</span></span>
+      </a>` : '';
     $$('[data-news]').forEach(box => {
       const mode = box.dataset.news;
-      if (mode === 'press') box.innerHTML = press.join('');
+      if (mode === 'press') box.innerHTML = D.press.map(pressCard).join('');
       else if (mode === 'video') box.innerHTML = video;
-      else box.innerHTML = press.join('') + video;
+      else box.innerHTML = D.press.slice(0, 2).map(pressCard).join('') + video;
     });
+
+    const pv = $('#provv-list');
+    if (pv) pv.innerHTML = D.provvedimenti.map(p => `<a class="card doc" href="${esc(p.url)}" target="_blank" rel="noopener">
+        <span class="doc-ico">${ICON.file}</span>
+        <div class="od-field od-fill"><span>${esc(p.title)}</span><span>${p.date ? esc(fmtDate(p.date)) + ' · ' : ''}PDF</span></div>
+        ${ICON.download}
+      </a>`).join('') || '<p class="muted">Nessun provvedimento pubblicato.</p>';
+    $$('[data-updated]').forEach(el => { el.textContent = D.updatedAt ? 'Dati aggiornati al ' + fmtDate(D.updatedAt) : ''; });
   }
 
   /* ---------------- Gare ---------------- */
@@ -1659,7 +1713,8 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
           <td class="t-fav">${favBtn(t)}</td>
         </tr>`;
       }).join('');
-      panel.innerHTML = head('Classifica', '<span class="small muted">Aggiornata alla 2ª giornata</span>') + `
+      const penHTML = data.penalties.length ? `<div class="notice" style="margin-top:var(--s-4)">${ICON.alert}<div><p><strong>Penalizzazioni già conteggiate nei punti</strong></p><ul>${data.penalties.map(p => `<li>${esc(p.team)}: ${p.points} ${Math.abs(p.points) === 1 ? 'punto' : 'punti'}${p.note ? ' · ' + esc(p.note) : ''}${p.date ? ' (' + esc(fmtDay(p.date)) + ')' : ''}</li>`).join('')}</ul></div></div>` : '';
+      panel.innerHTML = head('Classifica', data.lastPlayed ? `<span class="small muted">Aggiornata alla ${data.lastPlayed.n}ª giornata</span>` : '') + `
         <table class="standings">
           <caption class="sr-only">Classifica ${esc(gidLabel(state.gid))}</caption>
           <thead><tr>
@@ -1676,6 +1731,7 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
           <tbody>${rows}</tbody>
         </table>
         <p class="legend">G giocate · V vinte · N pareggiate · P perse · Inc incontri vinti:persi · Pt punti. Tocca la stella per seguire una squadra.</p>
+        ${penHTML}
         <div class="card points-box">
           <h3>Come si assegnano i punti</h3>
           <ul class="points-list">
@@ -1691,9 +1747,10 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
     if (state.tab === 'risultati') {
       if (!data) { panel.innerHTML = head('Risultati') + emptyPanel('Risultati non ancora pubblicati', 'I risultati di questo girone compariranno qui dopo l’inserimento dei referti.', 'squadre', 'Vedi le squadre'); return; }
       const played = data.rounds.filter(r => r.status === 'played').slice().reverse();
+      if (!played.length) { panel.innerHTML = head('Risultati') + emptyPanel('Nessuna giornata giocata', 'I risultati compariranno qui dopo la prima giornata.', 'calendario', 'Vedi il calendario'); return; }
       panel.innerHTML = head('Risultati') + played.map(r => `<section class="round" aria-labelledby="rd-${r.n}">
           <div class="round-head"><h3 id="rd-${r.n}">${r.n}ª giornata</h3><span class="small muted od-nowrap">${esc(r.dates)}</span></div>
-          <div class="results-list">${r.matches.map(matchHTML).join('')}<p class="rest-note">Riposa: ${esc(r.rest)}</p></div>
+          <div class="results-list">${r.matches.map(matchHTML).join('')}${r.rest ? `<p class="rest-note">Riposa: ${esc(r.rest)}</p>` : ''}</div>
         </section>`).join('');
       return;
     }
@@ -1701,15 +1758,22 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
     if (state.tab === 'calendario') {
       if (!data) { panel.innerHTML = head('Calendario') + emptyPanel('Calendario in pubblicazione', 'Date e accoppiamenti di questo girone non sono ancora disponibili online.', 'squadre', 'Vedi le squadre'); return; }
       const label = { played: ['badge-played', 'Giocata'], next: ['badge-next', 'Prossima'], upcoming: ['badge-upcoming', 'In programma'] };
-      panel.innerHTML = head('Calendario', '<span class="small muted">Girone all’italiana · 7 giornate</span>') + `<ol class="cal-list">${data.rounds.map(r => {
+      const nr = data.nextRound;
+      const nextHTML = nr ? `<section class="round" aria-labelledby="rd-next" style="margin-top:var(--s-8)">
+          <div class="round-head"><h3 id="rd-next">Prossima: ${nr.n}ª giornata</h3><span class="small muted od-nowrap">${esc(nr.dates)}</span></div>
+          <div class="results-list">${nr.matches.map(matchHTML).join('')}${nr.rest ? `<p class="rest-note">Riposa: ${esc(nr.rest)}</p>` : ''}</div>
+        </section>` : '';
+      panel.innerHTML = head('Calendario', `<span class="small muted">Girone all’italiana · ${data.rounds.length} giornate</span>`) + `<ol class="cal-list">${data.rounds.map(r => {
         const [cls, txt] = label[r.status];
-        const sub = r.status === 'played' ? r.matches.length + ' incontri · riposa ' + r.rest : 'Accoppiamenti in pubblicazione';
+        const pending = r.matches.filter(m => !m.played).length;
+        const sub = r.matches.length + ' incontri' + (r.rest ? ' · riposa ' + r.rest : '') + (r.status === 'played' && pending ? ` · ${pending} da recuperare` : '');
         return `<li class="cal-row ${r.status === 'next' ? 'is-next' : ''}">
           <span class="cal-num" aria-label="Giornata ${r.n}">${r.n}ª</span>
           <div class="od-field"><span class="od-nowrap">${esc(r.dates)}</span><span>${esc(sub)}</span></div>
           <span class="badge ${cls}">${txt}</span>
         </li>`;
       }).join('')}</ol>
+      ${nextHTML}
       <div style="margin-top:var(--s-4)"><button class="btn btn-text" type="button" data-goto-girone="${state.gid}" data-tab="risultati"><span class="btn-label">Vedi i risultati</span>${ICON.arrow}</button></div>`;
       return;
     }
@@ -1749,24 +1813,23 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
 
   const BACK_LABEL = { home: 'Home', gare: 'Gare e classifiche', circoli: 'Circoli', altro: 'Altro', media: 'Foto e stampa', documenti: 'Documenti', regolamento: 'Regolamento' };
 
-  function matchPoints(my, their) {
-    if (my > their) return my === 4 ? 3 : 2;
-    if (my === their) return 1;
-    return 0;
-  }
-
   function teamMatchesHTML(team) {
     const data = GIRONE_DATA[team.gid];
     if (!data) {
       return `<div class="card empty">${ICON.cal}<h3>Calendario in pubblicazione</h3><p>Date e accoppiamenti del ${esc(gidLabel(team.gid))} non sono ancora disponibili online. Le partite compariranno qui appena pubblicate.</p></div>`;
     }
+    const nx = nextFor(team);
     const rows = data.rounds.map(r => {
-      if (r.status !== 'played') {
-        const next = r.status === 'next';
-        return `<li class="tmatch ${next ? 'is-next' : ''}">
+      const isNext = nx && nx.round === r;
+      const m0 = r.matches.find(x => x.h === team.name || x.a === team.name);
+      if (m0 && !m0.played) {
+        const home = m0.h === team.name;
+        const opp = teamByName.get(home ? m0.a : m0.h);
+        const badge = m0.postponed ? ['badge-upcoming', 'Rinviata'] : isNext ? ['badge-next', 'Prossima'] : r.status === 'played' ? ['badge-upcoming', 'Da inserire'] : ['badge-upcoming', 'In programma'];
+        return `<li class="tmatch ${isNext ? 'is-next' : ''}">
           <span class="g" aria-label="Giornata ${r.n}">${r.n}ª</span>
-          <div class="od-field"><span>Accoppiamento in pubblicazione</span><span class="od-nowrap">${esc(r.dates)}</span></div>
-          <div class="res"><span class="badge ${next ? 'badge-next' : 'badge-upcoming'}">${next ? 'Prossima' : 'In programma'}</span></div>
+          <div class="od-field"><span>vs ${opp ? teamLink(opp) : esc(home ? m0.a : m0.h)}</span><span>${home ? 'In casa · ' : 'In trasferta · '}${esc(m0.meta)}</span></div>
+          <div class="res"><span class="badge ${badge[0]}">${badge[1]}</span></div>
         </li>`;
       }
       if (r.rest === team.name) {
@@ -1776,17 +1839,17 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
           <div class="res"><span class="badge badge-upcoming">Riposo</span></div>
         </li>`;
       }
-      const m = r.matches.find(x => x.h === team.name || x.a === team.name);
+      const m = m0;
       if (!m) return '';
       const home = m.h === team.name;
       const opp = teamByName.get(home ? m.a : m.h);
       const my = home ? m.hs : m.as, their = home ? m.as : m.hs;
       const out = my > their ? ['badge-win', 'Vittoria'] : my < their ? ['badge-loss', 'Sconfitta'] : ['badge-draw', 'Pareggio'];
       const pts = matchPoints(my, their);
-      const venue = r.noVenue ? '' : (home ? 'In casa · ' : 'In trasferta · ');
+      const venue = home ? 'In casa · ' : 'In trasferta · ';
       return `<li class="tmatch">
         <span class="g" aria-label="Giornata ${r.n}">${r.n}ª</span>
-        <div class="od-field"><span>vs ${teamLink(opp)}</span><span>${venue}${esc(m.meta)}</span></div>
+        <div class="od-field"><span>vs ${opp ? teamLink(opp) : esc(home ? m.a : m.h)}</span><span>${venue}${esc(m.meta)}</span></div>
         <div class="res">
           <span class="score" aria-label="Risultato ${my} a ${their}"><span>${my}</span><span class="sep">–</span><span>${their}</span></span>
           <span class="badge ${out[0]}">${out[1]} · ${pts} pt</span>
@@ -1812,13 +1875,15 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
     }
     return `<div class="card empty">
       <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>
-      <h3>Rosa non ancora pubblicata</h3>
-      <p>L’elenco dei giocatori di questa squadra non è ancora stato caricato dal circolo.</p>
+      <h3>${team.sheet ? 'Formazione depositata' : 'Rosa non ancora pubblicata'}</h3>
+      <p>${team.sheet ? 'L’elenco giocatori della squadra è pubblicato in PDF sul sito ufficiale.' : 'L’elenco dei giocatori di questa squadra non è ancora stato caricato dal circolo.'}</p>
       <ul class="roster-rules">
         <li>${ICON.alert}<span>Ogni lista comprende da 16 a 35 giocatori (Art. 3).</span></li>
         <li>${ICON.alert}<span>Sono ammessi giocatori di 3ª, 4ª e 5ª categoria, con limiti per la 3ª (Art. 2).</span></li>
       </ul>
-      <a class="btn btn-outline" href="https://umbriacoppadeiclub.it/modulistica/elenco-giocatori-squadra.pdf" target="_blank" rel="noopener">${ICON.download.replace(' dl', '')}<span class="btn-label">Modulo elenco giocatori</span></a>
+      ${team.sheet
+        ? `<a class="btn btn-outline" href="${esc(team.sheet)}" target="_blank" rel="noopener">${ICON.download.replace(' dl', '')}<span class="btn-label">Formazione ${esc(team.name)} (PDF)</span></a>`
+        : `<a class="btn btn-outline" href="https://umbriacoppadeiclub.it/modulistica/elenco-giocatori-squadra.pdf" target="_blank" rel="noopener">${ICON.download.replace(' dl', '')}<span class="btn-label">Modulo elenco giocatori</span></a>`}
     </div>`;
   }
 
@@ -1828,7 +1893,8 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
     if (!team) { box.innerHTML = ''; return; }
     const data = GIRONE_DATA[team.gid];
     const fav = state.fav === team.id;
-    const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(team.club.name + ' ' + team.club.address + ' ' + team.club.city);
+    const where = team.venue || { city: team.club.city, address: team.club.address };
+    const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((team.venue ? '' : team.club.name + ' ') + where.address + ' ' + where.city);
 
     let statsHTML;
     if (data) {
@@ -1869,7 +1935,7 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
             <div class="od-stack" style="--od-gap:var(--s-2)">
               <span class="badge ${team.serie === 'G' ? 'badge-gold' : 'badge-silver'}" style="align-self:flex-start">${esc(gidLabel(team.gid))}</span>
               <h1 class="display" id="team-page-title" tabindex="-1">${esc(team.name)}</h1>
-              <p class="club-line">${esc(team.club.name)} · ${esc(team.club.address)}, ${esc(team.club.city)}</p>
+              <p class="club-line">${esc(team.club.name)} · ${esc([where.address, where.city].filter(Boolean).join(', '))}</p>
             </div>
           </div>
           <div class="od-cluster">
@@ -1883,12 +1949,13 @@ dialog.modal::backdrop { background: rgba(10, 26, 48, .6); }
         ${statsHTML}
         <div class="team-layout">
           <section aria-labelledby="tp-matches">
-            <div class="team-section-head"><h2 id="tp-matches">Partite</h2>${data ? '<span class="small muted">Girone all’italiana · 7 giornate</span>' : ''}</div>
+            <div class="team-section-head"><h2 id="tp-matches">Partite</h2>${data ? `<span class="small muted">Girone all’italiana · ${data.rounds.length} giornate</span>` : ''}</div>
             ${teamMatchesHTML(team)}
           </section>
           <section aria-labelledby="tp-roster">
             <div class="team-section-head"><h2 id="tp-roster">Rosa</h2>${rosterCount}</div>
             ${rosterHTML(team)}
+            ${team.photo ? `<figure class="card team-photo" style="margin-top:var(--s-8);overflow:hidden"><img src="${esc(team.photo)}" alt="Foto di squadra di ${esc(team.name)}" loading="lazy" style="display:block;width:100%;height:auto"><figcaption class="small muted" style="padding:var(--s-3) var(--s-4)">${esc(team.name)} · foto dal sito ufficiale</figcaption></figure>` : ''}
             ${siblingsHTML}
           </section>
         </div>
