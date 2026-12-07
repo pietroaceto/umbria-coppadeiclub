@@ -1,6 +1,6 @@
 /* Generato da scripts/sync-data.mjs — non modificare a mano */
 window.CDC_DATA = {
- "updatedAt": "2026-12-02T12:48:28.773Z",
+ "updatedAt": "2026-12-07T12:13:59.856Z",
  "source": "https://umbriacoppadeiclub.it",
  "clubs": [
   {
@@ -1164,11 +1164,11 @@ window.CDC_DATA = {
        "a": "Msp Red Happy Village",
        "date": "2026-11-29",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
-       "postponed": true,
-       "recovery": "2026-12-06"
+       "hs": 2,
+       "as": 2,
+       "played": true,
+       "postponed": false,
+       "recovery": null
       },
       {
        "h": "Ternana Padel Blu",
@@ -1486,9 +1486,9 @@ window.CDC_DATA = {
        "a": "Massa Martana Padel H2O Tecnoimpianti",
        "date": "2026-12-13",
        "time": "10:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 4,
+       "as": 0,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -1817,8 +1817,8 @@ window.CDC_DATA = {
        "a": "Padel One Verde",
        "date": "2026-11-29",
        "time": "10:00",
-       "hs": 1,
-       "as": 3,
+       "hs": 2,
+       "as": 2,
        "played": true,
        "postponed": false,
        "recovery": null
@@ -5286,6 +5286,11 @@ window.CDC_DATA = {
   }
  ],
  "provvedimenti": [
+  {
+   "title": "Provv. 10 , partita persa Padel one verde",
+   "date": "2026-12-05",
+   "url": "https://umbriacoppadeiclub.it/api/provvedimenti/d99596be3bba/pdf"
+  },
   {
    "title": "Provv. 9 -2, punti Flea P.Arena verde",
    "date": "2026-12-01",
