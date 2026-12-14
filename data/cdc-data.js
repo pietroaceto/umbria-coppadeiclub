@@ -1,6 +1,6 @@
 /* Generato da scripts/sync-data.mjs — non modificare a mano */
 window.CDC_DATA = {
- "updatedAt": "2026-12-07T12:13:59.856Z",
+ "updatedAt": "2026-12-14T12:17:00.269Z",
  "source": "https://umbriacoppadeiclub.it",
  "clubs": [
   {
@@ -1193,9 +1193,9 @@ window.CDC_DATA = {
        "a": "Ternana Padel Blu",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -1204,9 +1204,9 @@ window.CDC_DATA = {
        "a": "Pala Padel Star",
        "date": "2026-12-13",
        "time": "09:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -1215,9 +1215,9 @@ window.CDC_DATA = {
        "a": "Collescipoli Sporting Club",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 4,
+       "as": 0,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -1497,9 +1497,9 @@ window.CDC_DATA = {
        "a": "Vertex Horizon",
        "date": "2026-12-13",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -1511,7 +1511,7 @@ window.CDC_DATA = {
        "hs": null,
        "as": null,
        "played": false,
-       "postponed": false,
+       "postponed": true,
        "recovery": null
       }
      ]
@@ -1835,9 +1835,9 @@ window.CDC_DATA = {
        "a": "Gualdo Padel La Bandeja Giallo",
        "date": "2026-12-12",
        "time": "14:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -1846,9 +1846,9 @@ window.CDC_DATA = {
        "a": "Assisi Bastia Padel Green",
        "date": "2026-12-12",
        "time": "15:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -1860,7 +1860,7 @@ window.CDC_DATA = {
        "hs": null,
        "as": null,
        "played": false,
-       "postponed": false,
+       "postponed": true,
        "recovery": null
       },
       {
@@ -1868,9 +1868,9 @@ window.CDC_DATA = {
        "a": "Pro Padel Black",
        "date": "2026-12-12",
        "time": "16:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 3,
+       "as": 1,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -2206,9 +2206,9 @@ window.CDC_DATA = {
        "a": "3G Azzurro",
        "date": "2026-12-12",
        "time": "16:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 4,
+       "as": 0,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -2217,9 +2217,9 @@ window.CDC_DATA = {
        "a": "Assisi Bastia Padel Diamond",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 3,
+       "as": 1,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -2228,9 +2228,9 @@ window.CDC_DATA = {
        "a": "Ventinella White",
        "date": "2026-12-13",
        "time": "10:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -2239,9 +2239,9 @@ window.CDC_DATA = {
        "a": "Mapepa Blu",
        "date": "2026-12-13",
        "time": "15:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -2521,9 +2521,9 @@ window.CDC_DATA = {
        "a": "Assisi Bastia Padel Platinum",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 0,
+       "as": 4,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -2532,9 +2532,9 @@ window.CDC_DATA = {
        "a": "Pro Padel Orange",
        "date": "2026-12-13",
        "time": "16:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -2543,9 +2543,9 @@ window.CDC_DATA = {
        "a": "TPA Monsters",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -2870,9 +2870,9 @@ window.CDC_DATA = {
        "a": "Ternana Padel Green",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -2881,9 +2881,9 @@ window.CDC_DATA = {
        "a": "Happy Village-Padel Neo",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -2892,9 +2892,9 @@ window.CDC_DATA = {
        "a": "Padel Gubbiano Cascia Blu",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 3,
+       "as": 1,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -2903,9 +2903,9 @@ window.CDC_DATA = {
        "a": "Inside Padel Black",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -3241,9 +3241,9 @@ window.CDC_DATA = {
        "a": "Todi Padel Center White",
        "date": "2026-12-13",
        "time": "09:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 0,
+       "as": 4,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -3252,9 +3252,9 @@ window.CDC_DATA = {
        "a": "Happy Village Blu",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 0,
+       "as": 4,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -3263,9 +3263,9 @@ window.CDC_DATA = {
        "a": "Sparta Padel Rossa",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -3277,7 +3277,7 @@ window.CDC_DATA = {
        "hs": null,
        "as": null,
        "played": false,
-       "postponed": false,
+       "postponed": true,
        "recovery": null
       }
      ]
@@ -3612,9 +3612,9 @@ window.CDC_DATA = {
        "a": "La Romita Azzurra",
        "date": "2026-12-13",
        "time": "09:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -3623,9 +3623,9 @@ window.CDC_DATA = {
        "a": "Ternana Padel Black",
        "date": "2026-12-13",
        "time": "10:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 0,
+       "as": 4,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -3634,9 +3634,9 @@ window.CDC_DATA = {
        "a": "Msp Black Happy Village",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 3,
+       "as": 1,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -3645,9 +3645,9 @@ window.CDC_DATA = {
        "a": "Padel Gubbiano Cascia Bianca",
        "date": "2026-12-12",
        "time": "14:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 3,
+       "as": 1,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -3983,9 +3983,9 @@ window.CDC_DATA = {
        "a": "Padel One Blu",
        "date": "2026-12-13",
        "time": "10:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -3994,9 +3994,9 @@ window.CDC_DATA = {
        "a": "Sunset Sport Center",
        "date": "2026-12-13",
        "time": "10:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 4,
+       "as": 0,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -4005,9 +4005,9 @@ window.CDC_DATA = {
        "a": "Propadel White",
        "date": "2026-12-13",
        "time": "11:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -4016,9 +4016,9 @@ window.CDC_DATA = {
        "a": "Grata Loca Verde",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -4354,9 +4354,9 @@ window.CDC_DATA = {
        "a": "Green Iting",
        "date": "2026-12-12",
        "time": "16:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -4365,9 +4365,9 @@ window.CDC_DATA = {
        "a": "Assisi Bastia Padel Blu",
        "date": "2026-12-13",
        "time": "10:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 0,
+       "as": 4,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -4376,9 +4376,9 @@ window.CDC_DATA = {
        "a": "Magione Padel Club Verde",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -4387,9 +4387,9 @@ window.CDC_DATA = {
        "a": "Pro Padel Yellow",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 4,
+       "as": 0,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -4725,9 +4725,9 @@ window.CDC_DATA = {
        "a": "Olympus Non Solo Pellet",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 0,
+       "as": 4,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -4736,9 +4736,9 @@ window.CDC_DATA = {
        "a": "Assisi Bastia Padel Black",
        "date": "2026-12-13",
        "time": "10:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 0,
+       "as": 4,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -4747,9 +4747,9 @@ window.CDC_DATA = {
        "a": "Ventinella Blu",
        "date": "2026-12-13",
        "time": "15:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -4758,9 +4758,9 @@ window.CDC_DATA = {
        "a": "Evergreen Perugia Padel",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -5096,9 +5096,9 @@ window.CDC_DATA = {
        "a": "Olympus Emporio Carta",
        "date": "2026-12-12",
        "time": "14:30",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 1,
+       "as": 3,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -5107,9 +5107,9 @@ window.CDC_DATA = {
        "a": "Family Padel Club Borgo",
        "date": "2026-12-13",
        "time": "10:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 0,
+       "as": 4,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -5118,9 +5118,9 @@ window.CDC_DATA = {
        "a": "Magione Padel Club Blu",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 2,
+       "as": 2,
+       "played": true,
        "postponed": false,
        "recovery": null
       },
@@ -5129,9 +5129,9 @@ window.CDC_DATA = {
        "a": "Green Unipol Fanini, Gubbiotti, Ridolfi",
        "date": "2026-12-12",
        "time": "15:00",
-       "hs": null,
-       "as": null,
-       "played": false,
+       "hs": 3,
+       "as": 1,
+       "played": true,
        "postponed": false,
        "recovery": null
       }
@@ -5192,6 +5192,34 @@ window.CDC_DATA = {
   }
  },
  "penalties": [
+  {
+   "gid": "S-F",
+   "team": "Green Benessere Capelli",
+   "points": -1,
+   "note": "Mancata presentazione coppia vs Assisi black",
+   "date": "2026-12-14"
+  },
+  {
+   "gid": "S-E",
+   "team": "Pro Padel Yellow",
+   "points": -2,
+   "note": "Mancata presentazione vs Cortona",
+   "date": "2026-12-14"
+  },
+  {
+   "gid": "G-D",
+   "team": "Mapepa Blu",
+   "points": -1,
+   "note": "Referto con una coppia in meno",
+   "date": "2026-12-13"
+  },
+  {
+   "gid": "G-D",
+   "team": "Ventinella White",
+   "points": -1,
+   "note": "Referto con una coppia in meno",
+   "date": "2026-12-13"
+  },
   {
    "gid": "G-E",
    "team": "Flea Padel Arena Verde",
