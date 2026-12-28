@@ -1,6 +1,6 @@
 /* Generato da scripts/sync-data.mjs — non modificare a mano */
 window.CDC_DATA = {
- "updatedAt": "2026-12-21T12:12:55.406Z",
+ "updatedAt": "2026-12-28T12:12:35.562Z",
  "source": "https://umbriacoppadeiclub.it",
  "clubs": [
   {
@@ -5294,6 +5294,30 @@ window.CDC_DATA = {
  "press": [
   {
    "outlet": "PerugiaToday",
+   "title": "Settima Giornata",
+   "url": "https://www.perugiatoday.it/sport/altro/coppa-club-umbria-prima-fase-seconda-fase.html",
+   "date": "2026-12-21"
+  },
+  {
+   "outlet": "TerniToday",
+   "title": "Settima Giornata",
+   "url": "https://www.ternitoday.it/sport/altro/padel-coppa-club-umbria-2026-risultati-settimana-campionato-terni.html",
+   "date": "2026-12-21"
+  },
+  {
+   "outlet": "TerniToday",
+   "title": "Sesta Giornata",
+   "url": "https://www.ternitoday.it/sport/altro/padel-la-coppa-dei-club-umbria-risultati-e-classifica-della-penultima-giornata.html",
+   "date": "2026-12-15"
+  },
+  {
+   "outlet": "PerugiaToday",
+   "title": "Sesta Giornata",
+   "url": "https://www.perugiatoday.it/sport/altro/coppa-club-padel-penultima-giornata-perugia.html",
+   "date": "2026-12-15"
+  },
+  {
+   "outlet": "PerugiaToday",
    "title": "Quinta giornata",
    "url": "https://www.perugiatoday.it/sport/altro/coppa-club-umbria-quinta-giornata-padel.html",
    "date": "2026-12-01"
@@ -5409,9 +5433,9 @@ window.CDC_DATA = {
   }
  ],
  "video": {
-  "title": "Noi Sport stag. 26/27 - 8^P. - 16 dicembre 2026",
-  "url": "https://www.youtube.com/watch?v=R-sZ7aSsBmw",
-  "thumb": "https://i3.ytimg.com/vi/R-sZ7aSsBmw/hqdefault.jpg",
-  "date": "2026-12-16"
+  "title": "Noi Sport stag. 26/27 - 9^P. - 23 dicembre 2026",
+  "url": "https://www.youtube.com/watch?v=d4_s09F1x-I",
+  "thumb": "https://i1.ytimg.com/vi/d4_s09F1x-I/hqdefault.jpg",
+  "date": "2026-12-23"
  }
 };
